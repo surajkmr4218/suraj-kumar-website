@@ -66,6 +66,25 @@ interface Entry {
 
 const experience: Entry[] = [
   {
+    role: "Full-Stack Software Engineer",
+    org: "AcoustiCare",
+    dates: "Nov 2025 — Present",
+    summary: "Full-Stack Mobile Development · Cloud Infrastructure · Health Tech",
+    details: [
+      "Led development of a telehealth mobile app (React Native + Django) for ENT physicians that automates audio analysis of patient voice recordings, cutting screenings from a 2-hour clinic visit to seconds at home.",
+      "Built and deployed a HIPAA-compliant AWS infrastructure (ECS Fargate, encrypted RDS and S3, private VPC, TLS-terminated load balancing, signed BAA) with a Django backend serving 100+ active beta users and handling sensitive clinical data.",
+      "Engineered an asynchronous voice-processing pipeline that extracts 20+ clinical-grade acoustic metrics (jitter, shimmer, cepstral peak prominence, and others) in < 1 second, by queuing uploaded recordings, applying high-pass filtering, and processing audio with the Praat-Parselmouth library.",
+      "Reduced UI load time by 90% by implementing React cache querying and async programming, keeping the interface non-blocking during large clinical data fetches.",
+      "Led product design from concept to implementation by building Figma prototypes, running iterative feedback cycles with ENT physicians, and directing the React Native frontend build.",
+      "Filed a provisional patent white paper (via Menlo Park Patents) protecting the novel integration of acoustic voice analysis and symptom assessment into a single platform.",
+      "Secured $1,320 in grant funding and CWRU alumni mentorship (Silicon Valley) to develop a go-to-market strategy targeting hospital-system licensing and a SaaS subscription model.",
+    ],
+    tags: ["AWS", "Django", "React Native", "Expo EAS", "PostgreSQL", "Docker", "Praat-Parselmouth", "Figma"],
+    href: "https://apps.apple.com/us/app/acousticare/id6760281547",
+    hrefLabel: "App Store",
+    logo: "/acousticare.png",
+  },
+  {
     role: "AI Security Graduate Researcher",
     org: "CWRU PEAT AI Lab",
     dates: "May 2026 — Present",
@@ -135,22 +154,18 @@ const experience: Entry[] = [
 
 const projects: Entry[] = [
   {
-    role: "AcoustiCare",
-    org: "Software Engineering Lead",
-    dates: "Nov 2025 — Present",
-    summary: "Full-Stack Mobile Development · Cloud Infrastructure · Health Tech",
+    role: "Alphagen",
+    org: "Personal Project",
+    dates: "Jun 2026 — Present",
+    summary: "Agentic AI · Retrieval-Augmented Generation · Fintech",
     details: [
-      "Built and deployed a HIPAA-compliant AWS infrastructure (ECS Fargate, encrypted RDS and S3, private VPC, TLS-terminated load balancing, signed BAA) with a Django backend serving 100+ active beta users and handling sensitive clinical data.",
-      "Engineered an asynchronous voice-processing pipeline that extracts 20+ clinical-grade acoustic metrics (jitter, shimmer, cepstral peak prominence, and others) in < 1 second, by queuing uploaded recordings, applying high-pass filtering, and processing audio with the Praat-Parselmouth library.",
-      "Reduced UI load time by 90% by implementing React cache querying and async programming, keeping the interface non-blocking during large clinical data fetches.",
-      "Led product design from concept to implementation by building Figma prototypes, running iterative feedback cycles with ENT physicians, and directing the React Native frontend build.",
-      "Filed a provisional patent white paper (via Menlo Park Patents) protecting the novel integration of acoustic voice analysis and symptom assessment into a single platform.",
-      "Secured $1,320 in grant funding and CWRU alumni mentorship (Silicon Valley) to develop a go-to-market strategy targeting hospital-system licensing and a SaaS subscription model.",
+      "Developed an AI trading agent that analyzes SEC filings (10-K/10-Q) through a hybrid RAG pipeline, fusing pgvector dense retrieval with BM25 keyword search and cross-encoder reranking, and executes live equity trades through Robinhood's Agentic Trading MCP.",
+      "Orchestrated the research, hypothesis, and critique workflow in LangGraph with persistent PostgreSQL checkpointing, using graph-level interrupts for human-in-the-loop trade approval that survives restarts and multi-hour review windows.",
+      "Implemented 16 deterministic safety guardrails, including mechanical citation verification against retrieved evidence, per-trade caps, ticker allowlists, and kill switches, so every trade is validated by code rather than model output.",
     ],
-    tags: ["AWS", "Django", "React Native", "Expo EAS", "PostgreSQL", "Docker", "Praat-Parselmouth", "Figma"],
-    href: "https://apps.apple.com/us/app/acousticare/id6760281547",
-    hrefLabel: "App Store",
-    logo: "/acousticare.png",
+    tags: ["LangGraph", "FastAPI", "React", "Gemini API", "pgvector", "PostgreSQL", "Robinhood MCP", "Docker"],
+    href: "https://github.com/surajkmr4218/alphagen",
+    hrefLabel: "GitHub",
   },
   {
     role: "Rival",
@@ -332,8 +347,8 @@ export default function Home() {
               I have been programming for several years and I have the most experience in Python, TypeScript, JavaScript, HTML/CSS, Java, and C.
               Outside of class, I work as a researcher at the Case PEAT AI Lab where I am applying embedding models and detection algorithms
               to identify anomalies in large-scale network flow datasets (see <a href="#experience" className="link-underline text-foreground">Experience Section</a>). 
-              I am also passionate about software engineering projects and building fullstack applications serving hundreds of users, like AcoustiCare 
-              (see <a href="#projects" className="link-underline text-foreground">Projects Section</a>). I&rsquo;m specifically
+              I am also passionate about software engineering projects and building fullstack applications serving hundreds of users, like AcoustiCare
+              (see <a href="#experience" className="link-underline text-foreground">Experience Section</a>). I&rsquo;m specifically
               drawn to problems that sit at the forefront of innovative technology and real-world impact. I want to work on fullstack applications,
               ML/AI engineering, and large-scale distributed systems that solve meaningful problems for users.
             </p>
