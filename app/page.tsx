@@ -72,7 +72,7 @@ const experience: Entry[] = [
     summary: "Full-Stack Mobile Development · Cloud Infrastructure · Health Tech",
     details: [
       "Led development of a telehealth mobile app (React Native + Django) for ENT physicians that automates audio analysis of patient voice recordings, cutting screenings from a 2-hour clinic visit to seconds at home.",
-      "Built and deployed a HIPAA-compliant AWS infrastructure (ECS Fargate, encrypted RDS and S3, private VPC, TLS-terminated load balancing, signed BAA) with a Django backend serving 100+ active beta users and handling sensitive clinical data.",
+      "Built and deployed a HIPAA-compliant AWS infrastructure (ECS Fargate, encrypted RDS and S3, private VPC, TLS-terminated load balancing, signed BAA) with a Django backend serving 30 active beta users and handling sensitive clinical data.",
       "Engineered an asynchronous voice-processing pipeline that extracts 20+ clinical-grade acoustic metrics (jitter, shimmer, cepstral peak prominence, and others) in < 1 second, by queuing uploaded recordings, applying high-pass filtering, and processing audio with the Praat-Parselmouth library.",
       "Reduced UI load time by 90% by implementing React cache querying and async programming, keeping the interface non-blocking during large clinical data fetches.",
       "Led product design from concept to implementation by building Figma prototypes, running iterative feedback cycles with ENT physicians, and directing the React Native frontend build.",
@@ -104,7 +104,7 @@ const experience: Entry[] = [
     summary: "Machine Learning · Biotech · MLOps",
     details: [
       "Trained machine learning models and neural networks to predict optimal assay parameters and minimize re-runs of drug potency experiments, cutting departmental experimental workload by up to 30%.",
-      "Shipped ML models to production by authoring Python prediction endpoints in Dataiku's API framework and deploying them as REST APIs on AWS EKS through GitLab CI/CD pipelines with 100% automated test coverage.",
+      "Shipped ML models to production by authoring Python prediction endpoints in Dataiku's API framework and deploying them as REST APIs for AWS EKS through GitLab CI/CD pipelines.",
       "Drove cross-functional adoption of ML algorithms across drug development workflows by presenting results to 100+ engineers, scientists, and senior leadership.",
       "Engineered ML feature pipelines by writing complex SQL queries across 30+ large-scale relational database tables.",
     ],
