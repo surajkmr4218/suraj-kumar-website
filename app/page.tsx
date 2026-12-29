@@ -54,39 +54,52 @@ function FileIcon() {
 
 interface Entry {
   role: string;
-  org: string;
+  org?: string;
+  orgNote?: string;
   dates: string;
   summary: string;
   details?: string[];
   tags?: string[];
   href?: string;
   hrefLabel?: string;
+  hrefNote?: string;
   logo?: string;
 };
 
-const experience: Entry[] = [
+const workExperience: Entry[] = [
   {
-    role: "Full-Stack Software Engineer",
-    org: "AcoustiCare",
-    dates: "Nov 2025 — Present",
-    summary: "Full-Stack Mobile Development · Cloud Infrastructure · Health Tech",
+    role: "Research Ambassador",
+    org: "Google",
+    orgNote: "via Carahsoft",
+    dates: "Oct 2026 - Present",
+    summary: "Google Cloud · AI Infrastructure · Research Computing",
     details: [
-      "Led development of a telehealth mobile app (React Native + Django) for ENT physicians that automates audio analysis of patient voice recordings, cutting screenings from a 2-hour clinic visit to seconds at home.",
-      "Built and deployed a HIPAA-compliant AWS infrastructure (ECS Fargate, encrypted RDS and S3, private VPC, TLS-terminated load balancing, signed BAA) with a Django backend serving 30 active beta users and handling sensitive clinical data.",
-      "Engineered an asynchronous voice-processing pipeline that extracts 20+ clinical-grade acoustic metrics (jitter, shimmer, cepstral peak prominence, and others) in < 1 second, by queuing uploaded recordings, applying high-pass filtering, and processing audio with the Praat-Parselmouth library.",
-      "Reduced UI load time by 90% by implementing React cache querying and async programming, keeping the interface non-blocking during large clinical data fetches.",
-      "Led product design from concept to implementation by building Figma prototypes, running iterative feedback cycles with ENT physicians, and directing the React Native frontend build.",
-      "Filed a provisional patent white paper (via Menlo Park Patents) protecting the novel integration of acoustic voice analysis and symptom assessment into a single platform.",
-      "Secured $1,320 in grant funding and CWRU alumni mentorship (Silicon Valley) to develop a go-to-market strategy targeting hospital-system licensing and a SaaS subscription model.",
+      "Serve as the primary on-campus technical contact for CWRU researchers, postdocs, and students adopting Google Cloud and AI platforms.",
+      "Help research labs work through compute, storage, and workload problems on GCP, from configuring and migrating jobs to running them on Agent Platform and GPU/TPU infrastructure.",
+      "Relay campus technical challenges and researcher feedback back to Google Public Sector's AI Infrastructure & HPC team.",
     ],
-    tags: ["AWS", "Django", "React Native", "Expo EAS", "PostgreSQL", "Docker", "Praat-Parselmouth", "Figma"],
-    href: "https://apps.apple.com/us/app/acousticare/id6760281547",
-    hrefLabel: "App Store",
-    logo: "/acousticare.png",
+    tags: ["Google Cloud Platform (GCP)", "Gemini", "JAX", "HPC"],
+    logo: "/google.svg",
   },
   {
-    role: "AI Security Graduate Researcher",
-    org: "CWRU PEAT AI Lab",
+    role: "Machine Learning Intern",
+    org: "Genentech",
+    dates: "Jun 2025 — Dec 2025",
+    summary: "Machine Learning · Biotech · MLOps",
+    details: [
+      "Trained machine learning models and neural networks to predict optimal assay parameters and minimize re-runs of drug potency experiments, cutting departmental experimental workload by up to 30%.",
+      "Shipped ML models to production by writing Python prediction endpoints in Dataiku's API framework and deploying them as REST APIs for AWS EKS through GitLab CI/CD pipelines.",
+      "Drove cross-functional adoption of ML algorithms across drug development workflows by presenting results to 100+ engineers, scientists, and senior leadership.",
+    ],
+    tags: ["PyTorch", "Scikit-learn", "AWS EKS", "GitLab CI/CD", "Docker", "SQL", "Dataiku"],
+    logo: "/gne.gif",
+  },
+];
+
+const researchExperience: Entry[] = [
+  {
+    role: "AI Researcher",
+    org: "CWRU TAPP AI Lab",
     dates: "May 2026 — Present",
     summary: "Cybersecurity · Anomaly Detection · Embedding Models · Machine Learning",
     details: [
@@ -98,21 +111,7 @@ const experience: Entry[] = [
     logo: "/cwru.avif",
   },
   {
-    role: "Machine Learning Engineer Intern",
-    org: "Genentech",
-    dates: "Jun 2025 — Dec 2025",
-    summary: "Machine Learning · Biotech · MLOps",
-    details: [
-      "Trained machine learning models and neural networks to predict optimal assay parameters and minimize re-runs of drug potency experiments, cutting departmental experimental workload by up to 30%.",
-      "Shipped ML models to production by authoring Python prediction endpoints in Dataiku's API framework and deploying them as REST APIs for AWS EKS through GitLab CI/CD pipelines.",
-      "Drove cross-functional adoption of ML algorithms across drug development workflows by presenting results to 100+ engineers, scientists, and senior leadership.",
-      "Engineered ML feature pipelines by writing complex SQL queries across 30+ large-scale relational database tables.",
-    ],
-    tags: ["PyTorch", "Scikit-learn", "AWS EKS", "GitLab CI/CD", "Docker", "SQL", "Dataiku"],
-    logo: "/gne.gif",
-  },
-  {
-    role: "Deep Learning Undergraduate Researcher",
+    role: "Deep Learning Researcher",
     org: "CWRU INVent Lab",
     dates: "Sep 2024 — Nov 2025",
     summary: "Deep Learning · Computer Vision · Medical Imaging",
@@ -122,30 +121,17 @@ const experience: Entry[] = [
       "Refined noisy ground truth masks via morphological opening and connected-component area filtering, discarding spurious segmentations to raise pseudo-label quality across training iterations.",
       "Automated download of 3000+ whole-slide kidney images from the KPMP Atlas using a Python Selenium pipeline, cutting download time from over 10 hours to 30 minutes.",
     ],
-    tags: ["PyTorch", "MedSAM", "UNet", "EfficientNet", "OpenCV", "HPC", "CUDA", "Linux", "Selenium"],
+    tags: ["PyTorch", "MedSAM", "UNet", "EfficientNet", "OpenCV", "HPC", "Linux", "Selenium"],
     logo: "/invent.avif",
   },
   {
-    role: "Data Science Challenge Participant",
-    org: "Lawrence Livermore National Laboratory",
-    dates: "Jul 2024 — Aug 2024",
-    summary: "Deep Learning · Signal Processing · Healthcare AI",
-    details: [
-      "Designed 1D-CNN and MLP classifiers to predict both 75-point activation peaks and full 500×75 heart-activation graphs from simulated 12-lead ECG signals.",
-      "Co-developed a 3D heart model in game-engine software to visualize predicted activations spatially, and presented the results to technical and non-technical lab audiences.",
-    ],
-    tags: ["PyTorch", "Tensorflow", "Jupyter Notebook", "Unity", "3D Modeling"],
-    logo: "/llnl.jpeg",
-  },
-  {
-    role: "Undergraduate Researcher",
+    role: "Data Science Researcher",
     org: "CWRU Solar Durability Lifetime Extension Center (SDLE)",
     dates: "Oct 2023 — Aug 2024",
     summary: "Data Science · Statistical Modeling · Solar Panel Modeling",
     details: [
       "First-authored a research poster presented at the 2024 IEEE Conference in Seattle.",
       "Applied four statistical models combining multiple linear regression and physics-based approaches to derive relationships between power output and environmental factors (temperature, irradiance, wind speed) to compute Performance Loss Rate (PLR) degradation values across different time periods.",
-      "Evaluated model accuracy by generating synthetic photovoltaic datasets using specialized Python libraries such as pvlib, and visualized results through scatter plots and heatmaps.",
     ],
     tags: ["Python", "Scikit-learn", "Linear Regression", "pvlib", "BitBucket"],
     logo: "/cwru.avif",
@@ -154,14 +140,57 @@ const experience: Entry[] = [
 
 const projects: Entry[] = [
   {
+    role: "DealRelay",
+    org: "CWRU xLab",
+    dates: "Sep 2026 — Dec 2026",
+    summary: "Full-Stack Web Development · AI for Businesses",
+    details: [
+      "Worked with CWRU students to build DealRelay, a platform that helps people looking to buy a business find the right one by routing each lead a member passes on to the group member it fits best.",
+      "Currently the platform is being used by Promise Partners groups (based in Cleveland) which includes 100+ people and saves members an average of 10 hours per week by stitching the spreadsheets, email threads, and other sources they work across into one platform.",
+    ],
+    tags: ["Next.js", "Supabase", "TypeScript", "PostgreSQL", "Vercel"],
+    href: "https://eta-platform-gamma.vercel.app/login?next=%2Finbox",
+    hrefLabel: "Website",
+  },
+  {
+    role: "Fusing SDDMM + SpMM using Merge Path in CUDA",
+    org: "CSDS 475 Semester Project",
+    dates: "Nov 2026 — Dec 2026",
+    summary: "GPU Programming · High-Performance Computing",
+    details: [
+      "Developed a fused CUDA kernel for sparse attention that combines SDDMM, FlashAttention-style online softmax, and SpMM in a single pass. Applied merge-path load balancing to split nonzeros evenly across thread blocks",
+      "Benchmarked FP16 and FP32 kernels on an NVIDIA H100 across 62 test cases, including four graph datasets (Cora, Citeseer, Roman-Empire, Reddit) where our kernel ran 57x to 850x faster than dense FlashAttention.",
+    ],
+    tags: ["CUDA", "C++", "Python", "Slurm", "HPC", "NVIDIA H100"],
+    href: "https://github.com/CWRU-CSDS-475/f2026-team8",
+    hrefLabel: "GitHub",
+  },
+  {
+    role: "AcoustiCare",
+    dates: "Nov 2025 — Dec 2026",
+    summary: "Mobile Development · Cloud Infrastructure · Health Tech",
+    details: [
+      "Led development of a telehealth mobile app (React Native + Django) for ENT physicians that automates audio analysis of patient voice recordings, cutting screenings from a 2-hour clinic visit to seconds at home.",
+      "Built and deployed a HIPAA-compliant AWS infrastructure (ECS Fargate, encrypted RDS and S3, private VPC, TLS-terminated load balancing, signed BAA) with a Django backend serving 30 active beta users and handling sensitive clinical data.",
+      "Engineered a voice-processing pipeline that extracts 20+ clinical-grade acoustic metrics (jitter, shimmer, cepstral peak prominence, and others) by queuing uploaded recordings, applying high-pass filtering, and processing audio with the Praat-Parselmouth library.",
+      "Reduced UI load time by 90% by implementing React cache querying and async programming, keeping the interface non-blocking during large data fetches.",
+      "Led product design from concept to implementation by building Figma prototypes, running iterative feedback cycles with ENT physicians, and directing the React Native frontend build.",
+      "Secured $1,320 in grant funding and CWRU alumni mentorship (Silicon Valley) to develop a go-to-market strategy targeting hospital-system licensing and a SaaS subscription model.",
+    ],
+    tags: ["AWS", "Django", "React Native", "Expo EAS", "PostgreSQL", "Docker", "Praat-Parselmouth", "Figma"],
+    href: "https://apps.apple.com/us/app/acousticare/id6760281547",
+    hrefLabel: "App Store",
+    logo: "/acousticare.png",
+  },
+  {
     role: "Alphagen",
     org: "Personal Project",
-    dates: "Jun 2026 — Present",
-    summary: "Agentic AI · Retrieval-Augmented Generation · Fintech",
+    dates: "Jun 2026 — Aug 2026",
+    summary: "Agentic AI · RAG · Fintech",
     details: [
       "Developed an AI trading agent that analyzes SEC filings (10-K/10-Q) through a hybrid RAG pipeline, fusing pgvector dense retrieval with BM25 keyword search and cross-encoder reranking, and executes live equity trades through Robinhood's Agentic Trading MCP.",
-      "Orchestrated the research, hypothesis, and critique workflow in LangGraph with persistent PostgreSQL checkpointing, using graph-level interrupts for human-in-the-loop trade approval that survives restarts and multi-hour review windows.",
-      "Implemented 16 deterministic safety guardrails, including mechanical citation verification against retrieved evidence, per-trade caps, ticker allowlists, and kill switches, so every trade is validated by code rather than model output.",
+      "Orchestrated the research, hypothesis, and critique workflow in LangGraph with persistent PostgreSQL checkpointing, using graph interrupts for human-in-the-loop trade approval.",
+      "Evaluated retrieval against a golden dataset of 15 queries and 128 labeled chunks across five tickers, where the hybrid rerank pipeline raised recall@10 from 0.60 to 0.78 and MRR from 0.91 to 1.00 over dense-only retrieval.",
     ],
     tags: ["LangGraph", "FastAPI", "React", "Gemini API", "pgvector", "PostgreSQL", "Robinhood MCP", "Docker"],
     href: "https://github.com/surajkmr4218/alphagen",
@@ -169,17 +198,17 @@ const projects: Entry[] = [
   },
   {
     role: "Rival",
-    org: "Software Engineering Lead",
     dates: "Jan 2026",
-    summary: "Generative AI · Full-Stack Mobile Development · Productivity Tools",
+    summary: "Mobile Development · Productivity Tools",
     details: [
-      "Built a GenAI-powered 1v1 mobile game using Gemini API with structured prompt engineering to score GitHub and Notion contributions via OAuth-integrated APIs, automatically determining who was more productive.",
+      "Built a GenAI-powered 1v1 mobile game to score GitHub and Notion contributions via OAuth-integrated APIs, with Gemini API determining who was more productive.",
       "Engineered the full-stack system (matchmaking engine, real-time progress tracking, and AI verdict pipeline) to handle concurrent multiplayer matches end to end.",
-      "Started as a hackathon project and iterated on the MVP with refined prompts to ensure accurate and consistent scoring across different contribution types.",
+      "Replaced client polling with a WebSocket channel in FastAPI that pushes challenge state, progress updates, and AI verdicts to both players' devices in real time.",
     ],
     tags: ["Gemini API", "React Native", "FastAPI", "Expo", "OAuth 2.0", "SQLAlchemy", "Docker"],
     href: "https://github.com/surajkmr4218/rival",
     hrefLabel: "GitHub",
+    hrefNote: "Hackathon Project",
     logo: "/rival.png",
   },
 ];
@@ -212,7 +241,7 @@ function EntryRow({ entry }: { entry: Entry }) {
         {entry.logo && (
           <Image
             src={entry.logo}
-            alt={`${entry.org} logo`}
+            alt={`${entry.org ?? entry.role} logo`}
             width={40}
             height={40}
             className="h-9 w-9 rounded-md object-cover ring-1 ring-hairline bg-background-tint/60 shrink-0"
@@ -221,7 +250,14 @@ function EntryRow({ entry }: { entry: Entry }) {
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <h3 className="text-base font-medium text-foreground">
             {entry.role}
-            <span className="text-muted font-normal"> · {entry.org}</span>
+            {entry.org && (
+              <span className="text-muted font-normal"> · {entry.org}</span>
+            )}
+            {entry.orgNote && (
+              <span className="ml-2 text-xs font-normal text-muted/80">
+                {entry.orgNote}
+              </span>
+            )}
           </h3>
           {entry.href && (
             <a
@@ -233,16 +269,21 @@ function EntryRow({ entry }: { entry: Entry }) {
               {entry.hrefLabel ?? "Link"} ↗
             </a>
           )}
+          {entry.hrefNote && (
+            <span className="font-mono text-[10.5px] uppercase tracking-[0.18em] text-muted">
+              ({entry.hrefNote})
+            </span>
+          )}
         </div>
       </div>
       <span className="font-mono text-xs text-muted tabular-nums whitespace-nowrap pt-1">
         {entry.dates}
       </span>
-      <p className="col-span-2 text-[15px] leading-relaxed text-foreground/80 max-w-3xl mt-1">
+      <p className="col-span-2 text-[15px] leading-relaxed text-foreground/80 max-w-4xl mt-1">
         {entry.summary}
       </p>
       {entry.details && (
-        <ul className="col-span-2 mt-3 space-y-1.5 max-w-3xl">
+        <ul className="col-span-2 mt-3 space-y-1.5 max-w-4xl">
           {entry.details.map((d, i) => (
             <li
               key={i}
@@ -273,7 +314,7 @@ export default function Home() {
   return (
     <>
       <SideRail />
-      <main className="relative mx-auto w-full max-w-4xl px-6 sm:px-10 lg:px-16 py-16 sm:py-24 z-[2]">
+      <main className="relative mx-auto w-full max-w-5xl px-6 sm:px-10 lg:px-16 py-16 sm:py-24 z-[2]">
         {/* Hero */}
         <section className="relative">
           <div className="hero-glow" aria-hidden />
@@ -295,7 +336,7 @@ export default function Home() {
                   Suraj Kumar
                 </h1>
                 <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-accent">
-                  Hometown: Bay Area, CA
+                  Bay Area, CA | Cleveland, OH
                 </p>
               </div>
               <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm pt-2">
@@ -342,15 +383,15 @@ export default function Home() {
         <section className="mt-28 space-y-6">
           <SectionHeader id="about" label="About" kicker="01" />
           <Reveal delay={80}>
-            <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-3xl">
+            <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-4xl">
               I&rsquo;m an M.S. student studying Computer Science at Case Western Reserve University and graduating in December 2027.
               I have been programming for several years and I have the most experience in Python, TypeScript, JavaScript, HTML/CSS, Java, and C.
-              Outside of class, I work as a researcher at the Case PEAT AI Lab where I am applying embedding models and detection algorithms
-              to identify anomalies in large-scale network flow datasets (see <a href="#experience" className="link-underline text-foreground">Experience Section</a>). 
-              I am also passionate about software engineering projects and building fullstack applications serving hundreds of users, like AcoustiCare
-              (see <a href="#experience" className="link-underline text-foreground">Experience Section</a>). I&rsquo;m specifically
-              drawn to problems that sit at the forefront of innovative technology and real-world impact. I want to work on fullstack applications,
-              ML/AI engineering, and large-scale distributed systems that solve meaningful problems for users.
+              Outside of class, I work as a researcher at the Case TAPP AI Lab where I am applying embedding models and detection algorithms
+              to identify anomalies in large-scale network flow datasets (see <a href="#research" className="link-underline text-foreground">Research Experience</a>).
+              I am also passionate about software and AI engineering projects serving hundreds of users, like DealRelay and AcoustiCare
+              (see <a href="#projects" className="link-underline text-foreground">Projects</a>). I&rsquo;m specifically
+              drawn to problems that sit at the intersection of AI and innovative technology. I want to work on 
+              ML/AI engineering and large-scale distributed systems that solve meaningful problems for society.
             </p>
           </Reveal>
         </section>
@@ -375,9 +416,8 @@ export default function Home() {
                 Artificial Intelligence Track
               </p>
               <p className="col-span-2 text-[15px] leading-relaxed text-foreground/80 mt-1">
-                Planned Coursework: Large Language Models, Designing High Performant Systems for AI,
-                Artificial Intelligence: Statistical Natural Language Processing, Deep Generative Models,
-                Computer Networks, High Performance Data and Computing, Machine Learning
+                Coursework: Large Language Models, Designing High Performant Systems for AI,
+                Programming in AI/ML, Exploratory Data Science
               </p>
             </div>
           </Reveal>
@@ -408,12 +448,24 @@ export default function Home() {
           </Reveal>
         </section>
 
-        {/* Experience */}
+        {/* Work Experience */}
         <section className="mt-24 space-y-4">
-          <SectionHeader id="experience" label="Experience" kicker="03" />
+          <SectionHeader id="work" label="Work Experience" kicker="03" />
           <div>
-            {experience.map((e, i) => (
-              <Reveal key={e.role + e.org} delay={i * 60}>
+            {workExperience.map((e, i) => (
+              <Reveal key={e.role + (e.org ?? "")} delay={i * 60}>
+                <EntryRow entry={e} />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
+        {/* Research Experience */}
+        <section className="mt-24 space-y-4">
+          <SectionHeader id="research" label="Research Experience" kicker="04" />
+          <div>
+            {researchExperience.map((e, i) => (
+              <Reveal key={e.role + (e.org ?? "")} delay={i * 60}>
                 <EntryRow entry={e} />
               </Reveal>
             ))}
@@ -422,10 +474,10 @@ export default function Home() {
 
         {/* Projects */}
         <section className="mt-24 space-y-4">
-          <SectionHeader id="projects" label="Projects" kicker="04" />
+          <SectionHeader id="projects" label="Projects" kicker="05" />
           <div>
             {projects.map((p, i) => (
-              <Reveal key={p.role} delay={i * 60}>
+              <Reveal key={p.role + (p.org ?? "")} delay={i * 60}>
                 <EntryRow entry={p} />
               </Reveal>
             ))}
@@ -434,7 +486,7 @@ export default function Home() {
 
         {/* Awards */}
         <section className="mt-24 space-y-6">
-          <SectionHeader id="awards" label="Recognition" kicker="05" />
+          <SectionHeader id="awards" label="Recognition" kicker="06" />
           <Reveal>
             <ul className="divide-y divide-hairline">
               <li className="grid grid-cols-[1fr_auto] gap-x-6 py-4">
@@ -459,16 +511,12 @@ export default function Home() {
 
         {/* Off the Clock */}
         <section className="mt-24 space-y-6">
-          <SectionHeader id="off-the-clock" label="Hobbies and Interests" kicker="06" />
+          <SectionHeader id="off-the-clock" label="Hobbies and Interests" kicker="07" />
           <div className="space-y-5">
             <Reveal direction="left" delay={80}>
-              <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-3xl">
-                I shoot a fair amount of{" "}
-                <span className="text-foreground italic font-serif text-[17px]">
-                  photography
-                </span> 
-                , mostly landscapes from travel and photo walks. Most of it ends up on
-                Instagram at{" "}
+              <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-4xl">
+                I like taking photos, mostly landscapes, on my Canon PowerShot SX530 HS.
+                I post some of them on Instagram at{" "}
                 <a
                   href="https://instagram.com/sklicks_"
                   target="_blank"
@@ -482,30 +530,16 @@ export default function Home() {
             </Reveal>
 
             <Reveal direction="right" delay={160}>
-              <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-3xl">
-                I&rsquo;m a bit of an{" "}
-                <span className="text-foreground italic font-serif text-[17px]">
-                  adrenaline junkie
-                </span>{" "}
-                — skydiving, jet skiing, and hiking trails with friends are some of my favorite ways to spend a weekend. 
+              <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-4xl">
+                I like playing sports and picking up new ones. Recently that&rsquo;s been tennis
+                and pickleball, and I&rsquo;ve always liked basketball, football, and baseball.
               </p>
             </Reveal>
 
             <Reveal direction="left" delay={240}>
-              <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-3xl">
-                I grew up playing{" "}
-                <span className="text-foreground italic font-serif text-[17px]">
-                  baseball
-                </span> 
-                , but now I&rsquo;m always down for a pickup game of{" "}
-                <span className="text-foreground italic font-serif text-[17px]">
-                  basketball
-                </span>{" "}
-                or{" "}
-                <span className="text-foreground italic font-serif text-[17px]">
-                  pickleball
-                </span>
-                .
+              <p className="text-[15.5px] leading-[1.75] text-foreground/85 max-w-4xl">
+                I&rsquo;m pretty adventurous. I&rsquo;ve been skydiving, paragliding, ziplining,
+                and jet-skiing, and I&rsquo;ve done a few dangerous hikes.
               </p>
             </Reveal>
           </div>
